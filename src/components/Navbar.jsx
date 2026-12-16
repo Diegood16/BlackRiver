@@ -79,7 +79,7 @@ export default function Navbar({
           >
             <BrandLogo
               className={`w-auto transition-all duration-500 ${
-                isScrolled ? 'h-8 md:h-9' : 'h-9 md:h-10'
+                isScrolled ? 'h-5 md:h-[22px]' : 'h-[22px] md:h-6'
               }`}
             />
           </a>

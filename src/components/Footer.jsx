@@ -26,7 +26,7 @@ export default function Footer({ onNavigate, content = FOOTER_CONTENT }) {
               aria-label="BlackRiver Inicio"
               className="inline-block"
             >
-              <BrandLogo className="h-12 w-auto" />
+              <BrandLogo className="h-7 w-auto" />
             </a>
 
             <p className="mt-7 text-lg sm:text-xl font-bold tracking-[-0.02em] text-white/75 leading-snug max-w-xs">
