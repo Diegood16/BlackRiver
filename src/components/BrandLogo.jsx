@@ -1,7 +1,7 @@
 export default function BrandLogo({ className = 'h-7 w-auto' }) {
   return (
     <img
-      src="/assets/logo.svg"
+      src={`${import.meta.env.BASE_URL}assets/logo.svg`}
       alt="BlackRiver"
       className={className}
       width={212}
