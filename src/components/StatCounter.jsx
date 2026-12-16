@@ -11,7 +11,14 @@ function formatStatNumber(num, format) {
   return Math.round(num).toString()
 }
 
-export function StatCounter({ value, prefix = '', suffix = '', format = 'plain', label, detail, index = 0 }) {
+export function StatCounter({
+  value,
+  prefix = '',
+  suffix = '',
+  format = 'plain',
+  label,
+  index = 0,
+}) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: 0.35 })
   const shouldReduceMotion = useReducedMotion()
@@ -20,12 +27,12 @@ export function StatCounter({ value, prefix = '', suffix = '', format = 'plain',
   useEffect(() => {
     if (shouldReduceMotion) {
       setDisplayValue(value)
-      return
+      return undefined
     }
-    if (!isInView) return
+    if (!isInView) return undefined
 
     let frameId = 0
-    const duration = 1500
+    const duration = 1700
     const startTime = performance.now()
 
     const tick = (now) => {
@@ -48,59 +55,63 @@ export function StatCounter({ value, prefix = '', suffix = '', format = 'plain',
   return (
     <motion.div
       ref={ref}
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
+      transition={{
+        duration: 0.55,
+        delay: shouldReduceMotion ? 0 : index * 0.08,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="flex md:flex-col items-center justify-between md:justify-center text-left md:text-center gap-4 md:gap-2 py-4 md:py-1.5 px-5 md:px-7"
     >
-      <div>
-        <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#737373] block mb-4">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <div className="text-4xl sm:text-5xl xl:text-[3.5rem] font-extrabold tracking-[-0.04em] leading-none text-[#0A0A0A] tabular-nums">
-          {prefix}
-          {formatStatNumber(displayValue, format)}
-          {suffix}
-        </div>
+      <div className="text-3xl sm:text-[2.1rem] lg:text-[2.35rem] font-extrabold tracking-[-0.035em] leading-none text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)] tabular-nums whitespace-nowrap flex items-baseline justify-center">
+        {prefix && (
+          <span className="text-[0.68em] font-bold tracking-[-0.02em] mr-0.5">
+            {prefix}
+          </span>
+        )}
+        <span>{formatStatNumber(displayValue, format)}</span>
+        {suffix && (
+          <span className="text-[0.72em] font-bold tracking-[-0.01em] ml-0.5">
+            {suffix}
+          </span>
+        )}
       </div>
-
-      <div className="mt-6">
-        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#0A0A0A]">
-          {label}
-        </p>
-        <p className="mt-1.5 text-sm font-light text-[#525252] leading-relaxed">
-          {detail}
-        </p>
-      </div>
+      <p className="text-[11px] sm:text-xs font-medium text-white/85 md:text-[#262626] leading-snug max-w-[170px] text-right md:text-center">
+        {label}
+      </p>
     </motion.div>
   )
 }
 
-export function StatsSection() {
-  return (
-    <section id="cifras" className="bg-white text-[#0A0A0A] py-20 md:py-28 border-b border-[#E5E5E5]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 md:pb-12 border-b border-[#E5E5E5]">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#737373] mb-3">
-              Trayectoria verificable
-            </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.035em] leading-[1.05] text-[#0A0A0A]">
-              Respaldo en cada métrica.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm md:text-base font-light text-[#525252] leading-relaxed">
-            Resultados sostenidos en corretaje residencial, colocación corporativa y administración de activos inmobiliarios.
-          </p>
-        </div>
+export function StatsSection({ ready = true, stats = STATS }) {
+  const shouldReduceMotion = useReducedMotion()
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-x-8 lg:gap-x-0 lg:divide-x divide-[#E5E5E5]">
-          {STATS.map((stat, idx) => (
-            <StatCounter key={stat.label} {...stat} index={idx} />
+  return (
+    <section
+      id="cifras"
+      aria-label="Cifras clave de BlackRiver"
+      className="relative z-20 -mt-16 md:-mt-[68px] px-5 sm:px-6 lg:px-10"
+    >
+      {/* Split backdrop so the lower 50% of the pill rests over #F5F5F5 while the upper 50% floats over the dark Hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-1/2 bg-[#F5F5F5] -z-10"
+      />
+
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        transition={{ duration: 0.7, delay: shouldReduceMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-6xl mx-auto rounded-[28px] md:rounded-full bg-gradient-to-b from-[#2A2A2A]/90 to-[#404040]/90 md:from-white/22 md:via-white/35 md:to-white/92 backdrop-blur-xl border border-white/25 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.28)] py-3 md:py-5 px-4 md:px-8"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-[1.45fr_1fr_1fr_1fr] divide-y md:divide-y-0 md:divide-x divide-white/20 md:divide-[#0A0A0A]/20">
+          {stats.map((stat, idx) => (
+            <StatCounter key={`${idx}-${stat.label}`} {...stat} index={idx} />
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }

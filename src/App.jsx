@@ -1,17 +1,22 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import Lenis from 'lenis'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import { StatsSection } from './components/StatCounter'
-import { FeaturedProperties } from './components/PropertyCard'
-import { ServicesSection } from './components/BentoCard'
-import EditorialValues from './components/EditorialValues'
-import FinalCta from './components/FinalCta'
+import { WhatWeDoSection } from './components/FeatureBlock'
+import { AreasSection } from './components/AreaCard'
+import { ValuesSection } from './components/ValueItem'
 import Footer from './components/Footer'
+import { SITE_CONTENT } from './data/siteContent'
 
 export default function App() {
+  const [lang, setLang] = useState('ES')
   const lenisRef = useRef(null)
+
+  useEffect(() => {
+    document.documentElement.lang = lang.toLowerCase()
+  }, [lang])
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -53,19 +58,25 @@ export default function App() {
     target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' })
   }, [])
 
+  const content = SITE_CONTENT[lang] || SITE_CONTENT.ES
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#0A0A0A] text-white font-sans">
-        <Navbar onNavigate={scrollToSection} />
+        <Navbar
+          onNavigate={scrollToSection}
+          navItems={content.navItems}
+          lang={lang}
+          onChangeLang={setLang}
+        />
         <main>
-          <Hero onNavigate={scrollToSection} />
-          <StatsSection />
-          <FeaturedProperties onNavigate={scrollToSection} />
-          <ServicesSection onNavigate={scrollToSection} />
-          <EditorialValues />
-          <FinalCta />
+          <Hero onNavigate={scrollToSection} content={content.hero} />
+          <StatsSection stats={content.stats} />
+          <WhatWeDoSection content={content.whatWeDo} />
+          <AreasSection onNavigate={scrollToSection} content={content.businessAreas} />
+          <ValuesSection onNavigate={scrollToSection} content={content.values} />
         </main>
-        <Footer onNavigate={scrollToSection} />
+        <Footer onNavigate={scrollToSection} content={content.footer} />
       </div>
     </MotionConfig>
   )

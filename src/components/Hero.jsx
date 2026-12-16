@@ -1,212 +1,152 @@
-import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Search } from 'lucide-react'
-import MagneticButton from './MagneticButton'
-import { HERO_IMAGE } from '../data/siteContent'
+import ScrollIndicator from './ScrollIndicator'
+import { HERO_BG_IMAGE, HERO_CONTENT } from '../data/siteContent'
 
-const HEADLINE_LINES = [
-  ['Arquitectura', 'que'],
-  ['define', 'tu', 'legado.'],
-]
-
-export default function Hero({ onNavigate }) {
-  const [operation, setOperation] = useState('Comprar')
-  const [propertyType, setPropertyType] = useState('Departamento')
-  const [comuna, setComuna] = useState('Vitacura')
-  const [priceRange, setPriceRange] = useState('UF 15.000 – 35.000')
+export default function Hero({ onNavigate, ready = true, content = HERO_CONTENT }) {
   const shouldReduceMotion = useReducedMotion()
 
-  const handleSearchSubmit = (e) => {
-    e.preventDefault()
+  const handleScrollDown = () => {
     if (onNavigate) {
-      onNavigate('#propiedades')
+      onNavigate('#que-hacemos')
     } else {
-      document.querySelector('#propiedades')?.scrollIntoView({ behavior: 'smooth' })
+      document.querySelector('#que-hacemos')?.scrollIntoView({ behavior: 'smooth' })
     }
   }
-
-  let wordCounter = 0
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full bg-[#0A0A0A] text-white flex flex-col justify-between pt-24 pb-7 md:pt-40 md:pb-14 overflow-hidden bg-grain"
+      className="relative min-h-[820px] lg:min-h-[86vh] w-full bg-[#0A0A0A] text-white flex flex-col justify-between pt-28 pb-32 md:pt-36 md:pb-36 overflow-hidden bg-grain"
     >
-      {/* Background architectural photography in strict grayscale */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={HERO_IMAGE}
-          alt="Arquitectura residencial contemporánea en blanco y negro"
-          className="h-full w-full object-cover object-center grayscale contrast-[1.14] brightness-[0.52]"
+      {/* Subtle animated monochrome architectural background */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <motion.img
+          src={HERO_BG_IMAGE}
+          alt="Arquitectura contemporánea en blanco y negro"
+          initial={shouldReduceMotion ? false : { scale: 1.08 }}
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  scale: [1.08, 1.02, 1.08],
+                  x: ['0%', '-1.5%', '0%'],
+                }
+          }
+          transition={{
+            duration: 24,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+          className="h-full w-full object-cover object-center grayscale contrast-[1.12] brightness-[0.34]"
         />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.08),transparent_58%)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0A0A0A]/45 to-[#0A0A0A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/80 via-transparent to-[#0A0A0A]/60" />
       </div>
 
-      {/* Main editorial headline */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 my-auto pt-2 md:pt-8">
-        <motion.p
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[11px] md:text-xs font-medium uppercase tracking-[0.26em] text-white/70 mb-4 md:mb-8"
+      {/* Main centered composition matching gsicapital.cl */}
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 lg:px-10 my-auto flex flex-col items-center">
+        {/* Centered Logo + Decorative Drawn Circle */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
+          animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+          transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : 0.05, ease: [0.22, 1, 0.36, 1] }}
+          className="relative flex items-center justify-center py-4 md:py-6"
         >
-          Inmobiliaria Boutique · Santiago de Chile
-        </motion.p>
+          <div className="relative flex items-center justify-end pr-[8.5%] w-[164px] h-[164px] sm:w-[186px] sm:h-[186px] md:w-[206px] md:h-[206px]">
+            <svg
+              viewBox="0 0 220 220"
+              className="pointer-events-none absolute inset-0 w-full h-full"
+              aria-hidden="true"
+            >
+              <motion.path
+                d="M 206.2 128.7 A 98 98 0 1 1 206.2 91.3"
+                fill="none"
+                stroke="rgba(255,255,255,0.52)"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
+                animate={ready ? { pathLength: 1 } : { pathLength: 0 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 1.4,
+                  delay: shouldReduceMotion ? 0 : 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              />
+            </svg>
 
-        <h1 className="text-[clamp(2.3rem,6.4vw,5.6rem)] font-extrabold tracking-[-0.04em] leading-[0.98] text-white max-w-5xl">
-          {HEADLINE_LINES.map((line, lineIdx) => (
-            <span key={lineIdx} className="block">
-              {line.map((word) => {
-                const idx = wordCounter++
-                return (
-                  <span
-                    key={`${lineIdx}-${word}`}
-                    className="inline-block overflow-hidden align-bottom mr-[0.24em] pb-[0.06em]"
-                  >
-                    <motion.span
-                      className="inline-block"
-                      initial={shouldReduceMotion ? false : { y: '108%', opacity: 0 }}
-                      animate={{ y: '0%', opacity: 1 }}
-                      transition={{
-                        duration: 0.72,
-                        delay: shouldReduceMotion ? 0 : 0.12 + idx * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    >
-                      {word}
-                    </motion.span>
-                  </span>
-                )
-              })}
+            <span className="relative z-10 text-[2rem] sm:text-[2.35rem] md:text-[2.65rem] font-extrabold tracking-[-0.03em] text-white select-none">
+              Black
             </span>
-          ))}
-        </h1>
 
-        <motion.p
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: shouldReduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-4 md:mt-8 max-w-xl text-sm sm:text-base md:text-lg font-light leading-relaxed text-white/75"
-        >
-          Venta, arriendo y administración patrimonial de propiedades seleccionadas con estándar arquitectónico.
-        </motion.p>
-      </div>
-
-      {/* Floating glass search bar (visual mockup only) */}
-      <motion.div
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 mt-6 md:mt-14"
-      >
-        <form
-          onSubmit={handleSearchSubmit}
-          aria-label="Buscador visual de propiedades"
-          className="rounded-[24px] md:rounded-[28px] bg-white/[0.08] backdrop-blur-2xl border border-white/20 p-3 md:p-4 shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-0 items-center">
-            {/* Segmented Comprar / Arrendar */}
-            <div className="lg:col-span-3 flex items-center p-1 rounded-full bg-white/[0.08] border border-white/15">
-              {['Comprar', 'Arrendar'].map((mode) => {
-                const active = operation === mode
-                return (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => setOperation(mode)}
-                    className={`flex-1 py-2.5 px-4 rounded-full text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-300 ${
-                      active
-                        ? 'bg-white text-[#0A0A0A] shadow-sm'
-                        : 'text-white/75 hover:text-white'
-                    }`}
-                  >
-                    {mode}
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Type, Comuna, Price fields */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
-              <div className="px-4 py-2 lg:py-1">
-                <label
-                  htmlFor="hero-tipo"
-                  className="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/55 mb-0.5 md:mb-1"
-                >
-                  Tipo
-                </label>
-                <select
-                  id="hero-tipo"
-                  value={propertyType}
-                  onChange={(e) => setPropertyType(e.target.value)}
-                  className="br-select appearance-none w-full bg-transparent text-sm font-medium text-white focus:outline-none cursor-pointer"
-                >
-                  <option value="Departamento">Departamento</option>
-                  <option value="Casa">Casa</option>
-                  <option value="Penthouse">Penthouse</option>
-                  <option value="Oficina">Oficina</option>
-                </select>
-              </div>
-
-              <div className="px-4 py-2 lg:py-1">
-                <label
-                  htmlFor="hero-comuna"
-                  className="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/55 mb-0.5 md:mb-1"
-                >
-                  Comuna
-                </label>
-                <select
-                  id="hero-comuna"
-                  value={comuna}
-                  onChange={(e) => setComuna(e.target.value)}
-                  className="br-select appearance-none w-full bg-transparent text-sm font-medium text-white focus:outline-none cursor-pointer"
-                >
-                  <option value="Vitacura">Vitacura</option>
-                  <option value="Las Condes">Las Condes</option>
-                  <option value="Lo Barnechea">Lo Barnechea</option>
-                  <option value="Providencia">Providencia</option>
-                  <option value="Ñuñoa">Ñuñoa</option>
-                </select>
-              </div>
-
-              <div className="px-4 py-2 lg:py-1">
-                <label
-                  htmlFor="hero-precio"
-                  className="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/55 mb-0.5 md:mb-1"
-                >
-                  Precio
-                </label>
-                <select
-                  id="hero-precio"
-                  value={priceRange}
-                  onChange={(e) => setPriceRange(e.target.value)}
-                  className="br-select appearance-none w-full bg-transparent text-sm font-medium text-white focus:outline-none cursor-pointer"
-                >
-                  <option value="Hasta UF 15.000">Hasta UF 15.000</option>
-                  <option value="UF 15.000 – 35.000">UF 15.000 – 35.000</option>
-                  <option value="+ UF 35.000">+ UF 35.000</option>
-                  <option value="Todos los rangos">Todos los rangos</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Search button */}
-            <div className="lg:col-span-2 flex justify-end lg:pl-3">
-              <MagneticButton
-                type="submit"
-                variant="light"
-                strength={0.22}
-                className="w-full py-3.5 px-6 text-xs uppercase tracking-[0.14em]"
-              >
-                <Search size={14} strokeWidth={1.8} />
-                <span>Buscar</span>
-                <ArrowRight size={14} strokeWidth={1.8} className="hidden xl:inline" />
-              </MagneticButton>
-            </div>
+            <span
+              aria-hidden="true"
+              className="absolute right-[3.5%] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white"
+            />
           </div>
-        </form>
-      </motion.div>
+
+          <span className="-ml-1 sm:-ml-0.5 text-[2rem] sm:text-[2.35rem] md:text-[2.65rem] font-light tracking-[0.01em] text-white/95 select-none">
+            River
+          </span>
+        </motion.div>
+
+        {/* Bracketed Two-Column Headline & Positioning Block */}
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.75, delay: shouldReduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mt-6 md:mt-10 w-full max-w-4xl px-2 md:px-14 py-6 md:py-8"
+        >
+          <span
+            aria-hidden="true"
+            className="hidden md:block pointer-events-none absolute left-0 top-0 bottom-0 w-4 border-l border-t border-b border-white/35"
+          />
+          <span
+            aria-hidden="true"
+            className="hidden md:block pointer-events-none absolute right-0 top-0 bottom-0 w-4 border-r border-t border-b border-white/35"
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-0 items-center text-center md:text-left">
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.7, delay: shouldReduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="md:col-span-5 md:pr-8 md:text-right"
+            >
+              <h1 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-extrabold tracking-[-0.03em] leading-[1.12] text-white">
+                <span className="block text-white/75 font-semibold">
+                  {content.headlinePrefix}
+                </span>
+                <span className="block text-white">{content.headlineEmphasis}</span>
+              </h1>
+            </motion.div>
+
+            <div className="md:col-span-1 flex items-center justify-center">
+              <span className="block w-48 h-px md:w-px md:h-20 bg-white/30" />
+            </div>
+
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.7, delay: shouldReduceMotion ? 0 : 0.56, ease: [0.22, 1, 0.36, 1] }}
+              className="md:col-span-6 md:pl-8"
+            >
+              <p className="text-base sm:text-lg md:text-[1.15rem] font-light leading-relaxed text-white/85 max-w-md mx-auto md:mx-0">
+                {content.positioning}
+              </p>
+            </motion.div>
+          </div>
+        </motion.div>
+
+        {/* Bottom Scroll Indicator */}
+        <div className="mt-10 md:mt-12">
+          <ScrollIndicator
+            onClick={handleScrollDown}
+            label={content.scrollLabel}
+            ariaLabel={content.scrollAriaLabel}
+            ready={ready}
+          />
+        </div>
+      </div>
     </section>
   )
 }
