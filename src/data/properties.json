@@ -1,0 +1,74 @@
+[
+  {
+    "id": "br-01",
+    "title": "Penthouse Vista Cordillera",
+    "operation": "Venta",
+    "price": "UF 34.500",
+    "comuna": "Vitacura",
+    "sector": "Santa María de Manquehue",
+    "area": 340,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "br-02",
+    "title": "Residencia El Golf Norte",
+    "operation": "Venta",
+    "price": "UF 28.900",
+    "comuna": "Las Condes",
+    "sector": "El Golf",
+    "area": 295,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "br-03",
+    "title": "Loft Parque Bicentenario",
+    "operation": "Arriendo",
+    "price": "$2.650.000 / mes",
+    "comuna": "Vitacura",
+    "sector": "Nueva Costanera",
+    "area": 148,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "image": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "br-04",
+    "title": "Casa Piedra Blanca",
+    "operation": "Venta",
+    "price": "UF 42.000",
+    "comuna": "Lo Barnechea",
+    "sector": "Los Trapenses",
+    "area": 480,
+    "bedrooms": 5,
+    "bathrooms": 5,
+    "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "br-05",
+    "title": "Departamento Pedro de Valdivia",
+    "operation": "Arriendo",
+    "price": "$1.950.000 / mes",
+    "comuna": "Providencia",
+    "sector": "Pedro de Valdivia Norte",
+    "area": 132,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": "br-06",
+    "title": "Casa Minimalista San Damián",
+    "operation": "Venta",
+    "price": "UF 38.200",
+    "comuna": "Las Condes",
+    "sector": "San Damián",
+    "area": 410,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "image": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80"
+  }
+]

@@ -1,0 +1,11 @@
+export default function BrandLogo({ className = 'h-7 w-auto' }) {
+  return (
+    <img
+      src="/assets/logo.svg"
+      alt="BlackRiver"
+      className={className}
+      width={212}
+      height={36}
+    />
+  )
+}
